@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taro Yamada | Web Designer Portfolio</title>
+    <!-- Google Fonts: Inter & Noto Sans JP -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            main: '#2C3E50',    // ダークブルー
+                            accent: '#E74C3C',  // レッド
+                            bg: '#ECF0F1',      // ライトグレー
+                            darkBg: '#1A252F',  // ダークモード用背景
+                            darkCard: '#243342' // ダークモード用カード
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'Noto Sans JP', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* カスタムアニメーション */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(24px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .animate-fade-in-up {
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: all 0.7s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        /* スムーズなテーマ切り替え */
+        body, header, section, footer, .card {
+            transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+        }
+    </style>
+</head>
+<body class="bg-brand-bg text-brand-main dark:bg-brand-darkBg dark:text-gray-100 antialiased overflow-x-hidden">
+
+    <!-- ヘッダーナビゲーション -->
+    <header class="fixed w-full top-0 z-50 bg-brand-bg/90 dark:bg-brand-darkBg/90 backdrop-blur-md border-b border-gray-200 dark:border-gray-700/50">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <!-- ロゴ -->
+            <a href="#hero" class="text-xl font-extrabold tracking-tight flex items-center gap-2">
+                <span class="w-3 h-3 rounded-full bg-brand-accent inline-block"></span>
+                <span>TY.Design</span>
+            </a>
+
+            <!-- 右側エリア（デスクトップナビ・ダークモード切替・モバイルメニュー） -->
+            <div class="flex items-center gap-6">
+                <!-- デスクトップナビ -->
+                <nav class="hidden md:flex items-center space-x-8 text-sm font-medium">
+                    <a href="#about" class="hover:text-brand-accent transition-colors">Who I Am</a>
+                    <a href="#works" class="hover:text-brand-accent transition-colors">Works</a>
+                    <a href="#skills" class="hover:text-brand-accent transition-colors">Skills</a>
+                    <a href="#contact" class="px-4 py-2 rounded-full bg-brand-main text-white dark:bg-brand-accent hover:opacity-90 transition-opacity">Get In Touch</a>
+                </nav>
+
+                <!-- ダークモード切替・モバイルメニュー -->
+                <div class="flex items-center gap-3">
+                    <button id="theme-toggle" type="button" aria-label="テーマ切り替え"
+                        class="p-2 rounded-lg text-brand-main dark:text-gray-200 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors">
+                        <!-- 太陽アイコン (ダークモード時に表示) -->
+                        <svg id="theme-toggle-light-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                    <!-- 月アイコン (ライトモード時に表示) -->
+                    <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
+                    </svg>
+                </button>
+                    <!-- モバイルメニューボタン -->
+                    <button id="mobile-menu-btn" type="button" aria-label="メニュー" class="md:hidden p-2 rounded-lg text-brand-main dark:text-white hover:bg-gray-200 dark:hover:bg-gray-700">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- モバイルナビゲーション -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white dark:bg-brand-darkCard border-b border-gray-200 dark:border-gray-700 px-4 pt-2 pb-4 space-y-2 shadow-lg">
+            <a href="#about" class="block px-3 py-2 rounded-lg hover:bg-brand-bg dark:hover:bg-brand-darkBg">Who I Am</a>
+            <a href="#works" class="block px-3 py-2 rounded-lg hover:bg-brand-bg dark:hover:bg-brand-darkBg">Works</a>
+            <a href="#skills" class="block px-3 py-2 rounded-lg hover:bg-brand-bg dark:hover:bg-brand-darkBg">Skills</a>
+            <a href="#contact" class="block px-3 py-2 rounded-lg bg-brand-accent text-white text-center font-medium">Get In Touch</a>
+        </div>
+    </header>
+
+    <!-- 1. ヒーローセクション (Hero Section) -->
+    <section id="hero" class="relative min-h-screen flex items-center justify-center pt-16 overflow-hidden bg-brand-bg dark:bg-brand-darkBg">
+        <!-- 背景画像（モダンな幾何学・デスクイメージ）とオーバーレイ -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=1920&q=80"
+                 onerror="this.src='https://placehold.co/1920x1080/ECF0F1/2C3E50?text=Minimal+Workspace'"
+                 alt="Webデザイン ワークスペース背景"
+                 class="w-full h-full object-cover opacity-15 dark:opacity-10">
+            <div class="absolute inset-0 bg-gradient-to-b from-brand-bg/40 via-transparent to-brand-bg dark:from-brand-darkBg/60 dark:to-brand-darkBg"></div>
+        </div>
+
+        <!-- 装飾用のカラーブロブ -->
+        <div class="absolute top-1/4 left-10 w-64 h-64 bg-brand-accent/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-1/4 right-10 w-72 h-72 bg-brand-main/10 dark:bg-blue-400/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center animate-fade-in-up">
+            <span class="inline-block px-4 py-1.5 mb-6 text-xs font-semibold tracking-widest uppercase rounded-full bg-white dark:bg-brand-darkCard text-brand-accent shadow-sm border border-gray-200 dark:border-gray-700">
+                Web Designer / Taro Yamada
+            </span>
+            <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-tight mb-6">
+                Colors Logic,<br>
+                <span class="text-brand-accent">Designs Magic.</span>
+            </h1>
+            <p class="text-base sm:text-xl text-gray-600 dark:text-gray-300 max-w-2xl mx-auto mb-10 leading-relaxed">
+                色彩検定1級の知識と確かなコーディング技術で、<br class="hidden sm:inline">企業の想いを「伝わる」形に。
+            </p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#works" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-brand-main dark:bg-brand-accent text-white font-semibold shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all">
+                    制作実績を見る
+                </a>
+                <a href="#contact" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-white dark:bg-brand-darkCard text-brand-main dark:text-white font-semibold shadow-sm border border-gray-300 dark:border-gray-600 hover:border-brand-accent dark:hover:border-brand-accent transition-all">
+                    お問い合わせ
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. 自己紹介セクション (About) -->
+    <section id="about" class="py-20 sm:py-28 bg-white dark:bg-brand-darkCard/50">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl sm:text-4xl font-bold tracking-tight mb-3">Who I Am</h2>
+                <div class="w-12 h-1 bg-brand-accent mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-12 items-center">
+                <!-- プロフィールイラスト（丸型切り抜き） -->
+                <div class="md:col-span-5 flex justify-center">
+                    <div class="relative w-64 h-64 sm:w-72 sm:h-72 rounded-full p-2 bg-gradient-to-tr from-brand-main to-brand-accent shadow-xl">
+                        <div class="w-full h-full rounded-full overflow-hidden bg-brand-bg dark:bg-brand-darkBg flex items-center justify-center">
+                            <!-- 清潔感のあるカジュアルな男性のイラスト (Inline SVG) -->
+                            <svg viewBox="0 0 200 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-label="山田太郎 プロフィールイラスト">
+                                <rect width="200" height="200" fill="#ECF0F1"/>
+                                <!-- 肩・トップス (カジュアルなネイビーシャツ) -->
+                                <path d="M35 200 C35 150, 65 135, 100 135 C135 135, 165 150, 165 200 Z" fill="#2C3E50"/>
+                                <!-- インナーの白Tシャツ -->
+                                <path d="M80 137 L100 165 L120 137 C113 135, 87 135, 80 137 Z" fill="#FFFFFF"/>
+                                <!-- 首 -->
+                                <rect x="87" y="112" width="26" height="30" rx="10" fill="#F5CBA7"/>
+                                <!-- 耳 -->
+                                <circle cx="63" cy="88" r="9" fill="#F5CBA7"/>
+                                <circle cx="137" cy="88" r="9" fill="#F5CBA7"/>
+                                <!-- 顔 -->
+                                <rect x="65" y="45" width="70" height="78" rx="34" fill="#FAD7B6"/>
+                                <!-- 髪（爽やかなショートヘア） -->
+                                <path d="M62 80 C58 45, 78 28, 102 28 C128 28, 142 46, 138 80 C134 62, 122 50, 102 52 C82 54, 70 64, 62 80 Z" fill="#2C3E50"/>
+                                <path d="M64 72 C72 52, 95 45, 118 48 C100 40, 74 42, 64 72 Z" fill="#34495E"/>
+                                <!-- 眉毛 -->
+                                <path d="M77 77 Q84 74 90 77" stroke="#2C3E50" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+                                <path d="M110 77 Q116 74 123 77" stroke="#2C3E50" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+                                <!-- 目 -->
+                                <circle cx="84" cy="87" r="4" fill="#2C3E50"/>
+                                <circle cx="116" cy="87" r="4" fill="#2C3E50"/>
+                                <!-- 眼鏡（知的なアクセント） -->
+                                <rect x="72" y="79" width="24" height="16" rx="5" fill="none" stroke="#E74C3C" stroke-width="2.2"/>
+                                <rect x="104" y="79" width="24" height="16" rx="5" fill="none" stroke="#E74C3C" stroke-width="2.2"/>
+                                <line x1="96" y1="87" x2="104" y2="87" stroke="#E74C3C" stroke-width="2.2"/>
+                                <!-- 優しい笑顔 -->
+                                <path d="M88 104 Q100 114 112 104" stroke="#C0392B" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                                <!-- チーク -->
+                                <circle cx="77" cy="98" r="4.5" fill="#E74C3C" opacity="0.15"/>
+                                <circle cx="123" cy="98" r="4.5" fill="#E74C3C" opacity="0.15"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 自己紹介テキスト -->
+                <div class="md:col-span-7 space-y-6">
+                    <h3 class="text-2xl font-bold">はじめまして、Webデザイナーの<span class="text-brand-accent">山田太郎</span>です。</h3>
+                    <p class="text-gray-600 dark:text-gray-300 leading-relaxed">
+                        企業のコーポレートサイトや商品LPの制作を中心に活動しています。色彩検定1級の資格を活かした「論理的なカラー設計」と、ユーザー体験を第一に考えたシンプルで迷わないUIデザインが得意です。
+                    </p>
+                    <p class="text-gray-600 dark:text-gray-300 leading-relaxed">
+                        デザインだけでなくHTML / CSS / JavaScriptによる確かなコーディング技術も持ち合わせているため、意図した動きやレスポンシブ表現をそのまま高品質なWebサイトとして形にします。
+                    </p>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-4">
+                        <div class="p-4 rounded-xl bg-brand-bg dark:bg-brand-darkBg text-center">
+                            <p class="text-2xl font-extrabold text-brand-accent">1級</p>
+                            <p class="text-xs text-gray-600 dark:text-gray-400 mt-1">色彩検定</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-brand-bg dark:bg-brand-darkBg text-center">
+                            <p class="text-2xl font-extrabold text-brand-main dark:text-white">50+</p>
+                            <p class="text-xs text-gray-600 dark:text-gray-400 mt-1">制作実績</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-brand-bg dark:bg-brand-darkBg text-center col-span-2 sm:col-span-1">
+                            <p class="text-2xl font-extrabold text-brand-main dark:text-white">100%</p>
+                            <p class="text-xs text-gray-600 dark:text-gray-400 mt-1">スマホ最適化</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. 制作実績セクション (Works) -->
+    <section id="works" class="py-20 sm:py-28 bg-brand-bg dark:bg-brand-darkBg">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl sm:text-4xl font-bold tracking-tight mb-3">Selected Works</h2>
+                <div class="w-12 h-1 bg-brand-accent mx-auto rounded-full"></div>
+                <p class="text-gray-600 dark:text-gray-400 mt-4">これまでに手がけた代表的なプロジェクトの一部をご紹介します。</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- 実績カード 1 -->
+                <article class="card group rounded-2xl overflow-hidden bg-white dark:bg-brand-darkCard shadow-sm hover:shadow-xl transition-all hover:-translate-y-1">
+                    <div class="h-48 overflow-hidden relative">
+                        <img src="https://placehold.co/600x400/2C3E50/FFFFFF?text=Corporate+Site" alt="コーポレートサイト制作" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3 left-3 px-3 py-1 text-xs font-semibold rounded-full bg-brand-accent text-white">Corporate</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-bold mb-2">テック系企業 コーポレート刷新</h3>
+                        <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed mb-4">信頼感を与えるダークブルーを基調に、採用エントリー数を1.8倍に伸ばしたリニューアル案件。</p>
+                        <p class="text-xs font-medium text-brand-accent">Design / HTML / Tailwind CSS</p>
+                    </div>
+                </article>
+
+                <!-- 実績カード 2 -->
+                <article class="card group rounded-2xl overflow-hidden bg-white dark:bg-brand-darkCard shadow-sm hover:shadow-xl transition-all hover:-translate-y-1">
+                    <div class="h-48 overflow-hidden relative">
+                        <img src="https://placehold.co/600x400/E74C3C/FFFFFF?text=Product+LP" alt="商品LP制作" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3 left-3 px-3 py-1 text-xs font-semibold rounded-full bg-brand-main text-white">Landing Page</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-bold mb-2">D2Cコーヒー 新商品LP</h3>
+                        <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed mb-4">色彩心理を活用したシズル感とCTA導線の最適化により、公開初月のCVRが3.2%を記録。</p>
+                        <p class="text-xs font-medium text-brand-accent">UI Design / JavaScript</p>
+                    </div>
+                </article>
+
+                <!-- 実績カード 3 -->
+                <article class="card group rounded-2xl overflow-hidden bg-white dark:bg-brand-darkCard shadow-sm hover:shadow-xl transition-all hover:-translate-y-1">
+                    <div class="h-48 overflow-hidden relative">
+                        <img src="https://placehold.co/600x400/34495E/ECF0F1?text=Web+App+UI" alt="WebアプリUI" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3 left-3 px-3 py-1 text-xs font-semibold rounded-full bg-brand-accent text-white">UI / UX</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-bold mb-2">タスク管理SaaS 管理画面UI</h3>
+                        <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed mb-4">ライト／ダークモード両対応のクリーンなダッシュボード設計で、長時間作業の疲労を軽減。</p>
+                        <p class="text-xs font-medium text-brand-accent">Design System / Prototyping</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. スキルセクション (Skills) -->
+    <section id="skills" class="py-20 bg-white dark:bg-brand-darkCard/50">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+            <div class="text-center mb-14">
+                <h2 class="text-3xl sm:text-4xl font-bold tracking-tight mb-3">Skills</h2>
+                <div class="w-12 h-1 bg-brand-accent mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="p-6 rounded-2xl bg-brand-bg dark:bg-brand-darkBg">
+                    <h3 class="text-lg font-bold mb-4 flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-brand-accent"></span>デザイン・色彩設計
+                    </h3>
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between text-sm mb-1"><span>Figma / UI・UX設計</span><span>95%</span></div>
+                            <div class="w-full bg-gray-300 dark:bg-gray-700 rounded-full h-2">
+                                <div class="bg-brand-accent h-2 rounded-full" style="width: 95%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm mb-1"><span>カラーデザイン（色彩検定1級）</span><span>98%</span></div>
+                            <div class="w-full bg-gray-300 dark:bg-gray-700 rounded-full h-2">
+                                <div class="bg-brand-accent h-2 rounded-full" style="width: 98%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm mb-1"><span>Photoshop / Illustrator</span><span>85%</span></div>
+                            <div class="w-full bg-gray-300 dark:bg-gray-700 rounded-full h-2">
+                                <div class="bg-brand-accent h-2 rounded-full" style="width: 85%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="p-6 rounded-2xl bg-brand-bg dark:bg-brand-darkBg">
+                    <h3 class="text-lg font-bold mb-4 flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-brand-main dark:bg-blue-400"></span>フロントエンド実装
+                    </h3>
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between text-sm mb-1"><span>HTML5 / CSS3 / Tailwind CSS</span><span>95%</span></div>
+                            <div class="w-full bg-gray-300 dark:bg-gray-700 rounded-full h-2">
+                                <div class="bg-brand-main dark:bg-blue-400 h-2 rounded-full" style="width: 95%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm mb-1"><span>JavaScript (ES6+)</span><span>85%</span></div>
+                            <div class="w-full bg-gray-300 dark:bg-gray-700 rounded-full h-2">
+                                <div class="bg-brand-main dark:bg-blue-400 h-2 rounded-full" style="width: 85%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm mb-1"><span>レスポンシブ設計・アニメーション</span><span>90%</span></div>
+                            <div class="w-full bg-gray-300 dark:bg-gray-700 rounded-full h-2">
+                                <div class="bg-brand-main dark:bg-blue-400 h-2 rounded-full" style="width: 90%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. お問い合わせセクション (Contact) -->
+    <section id="contact" class="py-20 sm:py-28 bg-brand-bg dark:bg-brand-darkBg">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl sm:text-4xl font-bold tracking-tight mb-3">Get In Touch</h2>
+                <div class="w-12 h-1 bg-brand-accent mx-auto rounded-full mb-6"></div>
+                <p class="text-gray-600 dark:text-gray-300 leading-relaxed">
+                    制作のご依頼、お見積もり、その他ご相談はお気軽にどうぞ。<br class="hidden sm:inline">
+                    2営業日以内に返信いたします。
+                </p>
+            </div>
+
+            <!-- フォームカード -->
+            <div class="bg-white dark:bg-brand-darkCard rounded-2xl shadow-lg p-6 sm:p-10 border border-gray-200 dark:border-gray-700">
+                <form id="contact-form" class="space-y-6">
+                    <div>
+                        <label for="name" class="block text-sm font-semibold mb-2">お名前 <span class="text-brand-accent">*</span></label>
+                        <input type="text" id="name" name="name" required placeholder="山田 花子"
+                            class="w-full px-4 py-3 rounded-xl bg-brand-bg dark:bg-brand-darkBg border border-gray-300 dark:border-gray-600 focus:outline-none focus:ring-2 focus:ring-brand-accent transition-all">
+                    </div>
+
+                    <div>
+                        <label for="email" class="block text-sm font-semibold mb-2">メールアドレス <span class="text-brand-accent">*</span></label>
+                        <input type="email" id="email" name="email" required placeholder="example@domain.com"
+                            class="w-full px-4 py-3 rounded-xl bg-brand-bg dark:bg-brand-darkBg border border-gray-300 dark:border-gray-600 focus:outline-none focus:ring-2 focus:ring-brand-accent transition-all">
+                    </div>
+
+                    <div>
+                        <label for="message" class="block text-sm font-semibold mb-2">お問い合わせ内容 <span class="text-brand-accent">*</span></label>
+                        <textarea id="message" name="message" rows="5" required placeholder="制作したいサイトの概要やご予算、スケジュール感などをお知らせください。"
+                            class="w-full px-4 py-3 rounded-xl bg-brand-bg dark:bg-brand-darkBg border border-gray-300 dark:border-gray-600 focus:outline-none focus:ring-2 focus:ring-brand-accent transition-all resize-none"></textarea>
+                    </div>
+
+                    <button type="submit"
+                        class="w-full py-4 rounded-xl bg-brand-accent text-white font-bold text-base shadow-md hover:opacity-90 hover:-translate-y-0.5 transition-all">
+                        メッセージを送信する
+                    </button>
+                </form>
+
+                <!-- 送信完了メッセージボックス（alertの代替） -->
+                <div id="form-success" class="hidden mt-6 p-4 rounded-xl bg-green-50 dark:bg-green-900/30 border border-green-300 dark:border-green-700 text-green-800 dark:text-green-200 text-sm text-center">
+                    お問い合わせありがとうございます！メッセージを受け付けました。2営業日以内にご返信いたします。
+                </div>
+            </div>
+
+            <!-- SNSリンク -->
+            <div class="mt-12 text-center">
+                <p class="text-sm text-gray-500 dark:text-gray-400 mb-4">日々のデザイン発信はこちらから</p>
+                <div class="flex items-center justify-center gap-6">
+                    <!-- X (Twitter) -->
+                    <a href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"
+                        class="flex items-center gap-2 px-5 py-2.5 rounded-full bg-white dark:bg-brand-darkCard shadow-sm border border-gray-200 dark:border-gray-700 hover:border-brand-accent dark:hover:border-brand-accent hover:text-brand-accent transition-all">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                        </svg>
+                        <span class="text-sm font-semibold">X (Twitter)</span>
+                    </a>
+
+                    <!-- Instagram -->
+                    <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram"
+                        class="flex items-center gap-2 px-5 py-2.5 rounded-full bg-white dark:bg-brand-darkCard shadow-sm border border-gray-200 dark:border-gray-700 hover:border-brand-accent dark:hover:border-brand-accent hover:text-brand-accent transition-all">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                        </svg>
+                        <span class="text-sm font-semibold">Instagram</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- フッター -->
+    <footer class="py-8 bg-brand-main text-gray-300 text-center text-sm">
+        <div class="max-w-6xl mx-auto px-4">
+            <p>&copy; 2026 Taro Yamada. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript ロジック -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. ダークモード／ライトモード切り替え
+            const themeToggleBtn = document.getElementById('theme-toggle');
+            const lightIcon = document.getElementById('theme-toggle-light-icon');
+            const darkIcon = document.getElementById('theme-toggle-dark-icon');
+            const htmlEl = document.documentElement;
+
+            const updateIcons = () => {
+                if (htmlEl.classList.contains('dark')) {
+                    lightIcon.classList.remove('hidden');
+                    darkIcon.classList.add('hidden');
+                } else {
+                    lightIcon.classList.add('hidden');
+                    darkIcon.classList.remove('hidden');
+                }
+            };
+
+            // ローカルストレージまたはシステム設定を反映
+            if (localStorage.getItem('color-theme') === 'dark' ||
+                (!('color-theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                htmlEl.classList.add('dark');
+            } else {
+                htmlEl.classList.remove('dark');
+            }
+            updateIcons();
+
+            themeToggleBtn.addEventListener('click', () => {
+                htmlEl.classList.toggle('dark');
+                localStorage.setItem('color-theme', htmlEl.classList.contains('dark') ? 'dark' : 'light');
+                updateIcons();
+            });
+
+            // 2. モバイルメニューの開閉
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+            mobileMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+            });
+
+            // 3. スクロール時のフェードインアニメーション
+            const reveals = document.querySelectorAll('.reveal');
+            const revealOnScroll = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.15 });
+
+            reveals.forEach(el => revealOnScroll.observe(el));
+
+            // 4. お問い合わせフォーム送信処理（デモ用）
+            const contactForm = document.getElementById('contact-form');
+            const formSuccess = document.getElementById('form-success');
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                formSuccess.classList.remove('hidden');
+                contactForm.reset();
+                setTimeout(() => {
+                    formSuccess.classList.add('hidden');
+                }, 6000);
+            });
+        });
+    </script>
+</body>
+</html>
